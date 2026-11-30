@@ -11,6 +11,10 @@ function alertModalWarnTimeout(message, timeSec) {
  * modal d'un warn avec fermeture par la croix
  * @param {} message 
  */
+
+function alertModalWarnPlus(message, plus = "") {
+    alertModalWarn(message, "Plus")
+}
 function alertModalWarn(message, plus = "") {
 
     getElement('myModal' + plus).style.display = "block";
@@ -39,6 +43,9 @@ function alertModalInfoTimeout(message, timeSec) {
  * modal d'une info avec fermeture par la croix
  * @param {*} message 
  */
+function alertModalInfoPlus(message) {
+    alertModalInfo(message, "Plus");
+}
 function alertModalInfo(message, plus = "") {
 
     getElement('myModal' + plus).style.display = "block";

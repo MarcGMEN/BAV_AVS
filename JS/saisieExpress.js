@@ -306,17 +306,22 @@ function searchFicheGestionNego(num) {
 }
 
 function display_ficheGestionNego(val) {
-    var valNego=[];
-    for (i in val) {
-        valNego[i+"_nego"]=val[i];        
-    }    
-    // console.log(valNego);
-    display_formulaire(valNego, modalFormPlus); 
+    if (val['obj_id']) {
+        var valNego=[];
+        for (i in val) {
+            valNego[i+"_nego"]=val[i];        
+        }    
+        // console.log(valNego);
+        display_formulaire(valNego, modalFormPlus); 
+    }
+    else {
+        alertModalInfoPlus("Pas de fiche pour ce numéro.");
+    }
 }
 
 
 function display_messageConfirmNego(mess) {
-    alertModalConfirmPlus(mess, 'Nego', "Gestion des négociations");
+    alertModalConfirm(mess, 'Nego', "Gestion des négociations");
 }
 
 /** impression de la fiche */
@@ -712,7 +717,7 @@ function modifNego(idobj, index) {
     if (tabObj.obj_id) {
         var verif = verifierInput(objNego);
         if (verif != true) {
-            alertModalWarn(verif);
+            alertModalWarnPlus(verif);
         }
         else {
             // x_action_updatePrix(tabToString(tabObj), display_fin_nego);

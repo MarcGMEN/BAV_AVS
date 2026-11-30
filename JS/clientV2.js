@@ -508,11 +508,11 @@ function confirmModal(plus) {
         var tabData = Object.assign({}, tabObj, tabCli);
 
         if (parseInt(tabData['obj_prix_depot']) > 3000) {
-            alertModalInfo("Vous déposez un vélo de plus de 3000, sachez que nous n'avons jamais vendu de vélo superieur à ce prix.", "Plus")
+            alertModalInfoPlus("Vous déposez un vélo de plus de 3000, sachez que nous n'avons jamais vendu de vélo superieur à ce prix.")
         }
 
         if (parseInt(tabData['obj_prix_nego']) > parseInt(tabData['obj_prix_depot'])) {
-            alertModalWarn("Le prix de négociation [" + parseInt(tabData['obj_prix_nego']) + " est supérieur au prix du dépot [" + parseInt(tabData['obj_prix_depot']) + "].", "Plus")
+            alertModalWarnPlus("Le prix de négociation [" + parseInt(tabData['obj_prix_nego']) + " est supérieur au prix du dépot [" + parseInt(tabData['obj_prix_depot']) + "].")
         }
         else {
             x_action_createFiche(tabToString(tabData), display_fin_create);
@@ -527,11 +527,11 @@ function confirmModal(plus) {
         var tabObj = recup_formulaire(document.modalForm, 'obj');
         var tabData = Object.assign({}, tabObj);
         if (parseInt(tabData['obj_prix_depot']) > 3000) {
-            alertModalInfo("Vous déposez un vélo de plus de 3000, sachez que nous n'avons jamais vendu de vélo superieur à ce prix.", "Plus")
+            alertModalInfoPlus("Vous déposez un vélo de plus de 3000, sachez que nous n'avons jamais vendu de vélo superieur à ce prix.")
         }
 
         if (parseInt(tabData['obj_prix_nego']) > parseInt(tabData['obj_prix_depot'])) {
-            alertModalWarn("Le prix de négociation [" + parseInt(tabData['obj_prix_nego']) + " est supérieur au prix du dépot [" + parseInt(tabData['obj_prix_depot']) + "].", "Plus")
+            alertModalWarnPlus("Le prix de négociation [" + parseInt(tabData['obj_prix_nego']) + " est supérieur au prix du dépot [" + parseInt(tabData['obj_prix_depot']) + "].")
         }
         else {
             x_action_updateFiche(tabToString(tabData), display_fin_create);
