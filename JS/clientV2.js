@@ -9,7 +9,7 @@ function initPage() {
     //     alertModalInfo("Page non accessible. "+BAV_ENCOURS+"-"+CLIENT+"-"+modePage);
     //     setTimeout(function () { goTo() }, 2000);
     // }
-    if (!BAV_ENCOURS) {
+    if (!BAV_ENCOURS|| modePage == 'createTEST') {
         x_get_creneaux(display_allcreneaux);
     }
 
@@ -237,7 +237,12 @@ function display_fiches(val, idElement) {
         if (!isNaN(index)) {
             if (val[index]['obj_numero'] < 5000) {
                 repr += "<div  class='col-md-3 col-sm-3 col-xs-12' >";
-                repr += "<div class=link0 onclick='modifierFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")'>";
+                if (CLIENT || modePage == 'createTEST') {
+                    repr += "<div class=link0 onclick='modifierFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")'>";
+                }
+                else {
+                    repr += "<div >";
+                }
                 repr += compoFiche(val, "", false, false, idElement == "fiches" ? true : false);
                 /*repr += "<div class='col-sm-5 col-md-5 col-xs-12 tabl0'>";
                 repr += "<div class='col-sm-6 col-md-6 col-xs-6 tit-cen'>";
@@ -288,7 +293,7 @@ function display_fiches(val, idElement) {
                 repr += "</div>";
                 repr += "<div class='col-sm-12 col-md-12 col-xs-12 tabAction'>";
                 if (val[index]['obj_etat'] == 'CONFIRME' && idElement == "fiches") {
-                    if (CLIENT) {
+                    if (CLIENT || modePage == 'createTEST') {
                         repr += "<span title='Modifier'  onclick='modifierFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")' class='linkASCII' >&nbsp;✎&nbsp;</span > ";
                     }
                     repr += "<span title='Supprimer' onclick='supprimerFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")' class='linkASCII' >&nbsp;❌&nbsp;</span>";
@@ -417,7 +422,7 @@ function triColonne(col) {
  */
 function addDepot(cli_id_mod) {
 
-    if (valideTempsPreDepot(dateDebutClient, dateFinClient)) {
+    if (valideTempsPreDepot(dateDebutClient, dateFinClient) || modePage == 'createTEST' ) {
 
         var tabData = {
             "cli_id_modif": cli_id_mod,
@@ -453,7 +458,7 @@ function display_messageConfirmSupp(mess) {
 }
 
 function modifierFiche(id, numero) {
-    if (valideTempsPreDepot(dateDebutClient, dateFinClient)) {
+    if (valideTempsPreDepot(dateDebutClient, dateFinClient) || modePage == 'createTEST') {
         var tabObj = []
         tabObj['obj_id'] = id;
         tabObj['obj_numero'] = numero;
@@ -485,7 +490,7 @@ function display_messageConfirmModif(mess) {
 }
 
 // confimr ajout
-function display_messageConfirm(mess) {
+function display_messageConfirm(mess) {c
     alertModalConfirm(mess, 'Fiche', "Ajouter un vélo");
 }
 

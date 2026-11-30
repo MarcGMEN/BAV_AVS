@@ -108,7 +108,7 @@ function alertModalConfirm(message, plus = '', titre = "Confirmation") {
     }
 
     document.modalForm.onsubmit = function() {
-        if (plus == "Fiche" || plus == "Modif") {
+        if (plus == "Fiche" || plus == "Modif"  || plus == "Nego" ) {
             confirmModal(plus);
         }
         else {
@@ -120,7 +120,7 @@ function alertModalConfirm(message, plus = '', titre = "Confirmation") {
     };
 
     $repr = "<input type=submit value=Confirmer>";
-    $repr += "&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=Annuler onclick='closeModal()'>";
+    $repr += "&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=Fermer onclick='closeModal()'>";
     getElement("modalAction").innerHTML = $repr;
 }
 
@@ -135,11 +135,11 @@ function closeModal(plus='') {
     modal.style.display = "none";
 }
 
-function submitFormModal() {
-    searchStyle();
-    confirmModalForm();
-    return false;
-}
+// function submitFormModal() {
+//     searchStyle();
+//     confirmModalForm();
+//     return false;
+// }
 
 function display_getFicheVente(val) {
     console.log(val);

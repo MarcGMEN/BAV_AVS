@@ -13,9 +13,18 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 </script>
 <script src="JS/saisieExpress.js?v=<?=$version?>" type="text/javascript"></script>
 
-<form action="#" name="searchFormFiche" onsubmit='searchFicheExpress(this.numeroFiche.value); return false'>
-	<input type="text" name="numeroFiche" size="6" maxlength="4" title="Saisisez le numéro de fiche" placeholder="N° fiche" id="inputSearch" style='background-color:LIGHTGREEN;font-weight: bold;width:10%' tabindex=1 onblur="searchFicheExpress(document.searchFormFiche.numeroFiche.value)" />
-	<i id="loupe" class="fas fa-search link " onclick="searchFicheExpress(document.searchFormFiche.numeroFiche.value)"></i>
+<form action="#" name="searchFormFiche" 
+	onsubmit='searchFicheExpress(this.numeroFiche.value); return false'>
+	<input type="text" name="numeroFiche" 
+		size="6" maxlength="4" 
+		title="Saisisez le numéro de fiche" 
+		placeholder="N° fiche" id="inputSearch" 
+		style='background-color:LIGHTGREEN;font-weight: bold;width:10%' 
+		tabindex=1 
+		onblur="searchFicheExpress(document.searchFormFiche.numeroFiche.value)" />
+	<i id="loupe" 
+		class="fas fa-search link " 
+		onclick="searchFicheExpress(document.searchFormFiche.numeroFiche.value)"></i>
 </form>
 
 <form name="formSaisieExpress" onsubmit="return submitForm()">
@@ -41,8 +50,14 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 				</select>
 			</td>
 			<td>
-				<input type=text list="listMarques" disabled name="obj_marque_<?= $idRamdom ?>" size=30 maxlength="50" tabindex=3 style="text-transform:uppercase" placeholder="Marque du vélo" required 
-				pattern=".*\S.*"/>
+				<input type=text list="listMarques" 
+					disabled 
+					name="obj_marque_<?= $idRamdom ?>" 
+					size=30 maxlength="50" 
+					tabindex=3 
+					style="text-transform:uppercase" 
+					placeholder="Marque du vélo" required 
+					pattern=".*\S.*"/>
 				<datalist id="listMarques"></datalist>
 			</td>
 			<td colspan=3>
@@ -52,10 +67,25 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 			<td id="obj_etat" rowspan=3 class="tittab" style="text-align:center;vertical-align:middle">
 			</td>
 			<td rowspan=3 class="tittab" style="text-align:center;vertical-align:middle">
-				<button id="but_action" tabindex=10 onsubmit="this.form.action.value='new'" onclick="this.form.action.value='new'"></button>
+				<button id="but_action" tabindex=10 
+					onsubmit="this.form.action.value='new'" 
+					onclick="this.form.action.value='new'"
+					style="display:none">
+				</button>
 				<input type="hidden" name="action" value="new">
-				<button id="but_action2" tabindex=11 onsubmit="this.form.action.value='new2'" onclick="this.form.action.value='new2'"></button>
-				<button id="but_actionAno" tabindex=12 class="error" onsubmit="this.form.action.value='newAno'" onclick="this.form.action.value='newAno'"></button>
+				<button id="but_action2" 
+					style="display:none"
+					tabindex=11 
+					onsubmit="this.form.action.value='new2'" 
+					onclick="this.form.action.value='new2'">
+				</button>
+				<button id="but_actionAno" 	
+					style="display:none"	
+					tabindex=12 
+					class="error" 
+					onsubmit="this.form.action.value='newAno'" 
+					onclick="this.form.action.value='newAno'">
+				</button>
 				<div id='actionBis'></div>
 				<input type="hidden" name="obj_etat">
 				<input type="hidden" name="obj_etat_new">

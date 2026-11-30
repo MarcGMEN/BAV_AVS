@@ -133,6 +133,7 @@ function display_accessoire(val) {
 		}
 		getElement('acc_reset').style.display = 'inline';
 		display_formulaire(val, searchFormAccessoire);
+		getElement('acc_commentaire').focus();
 	}
 	else {
 		getElement('acc_modif').style.display = 'none';
@@ -147,6 +148,7 @@ function display_accessoire(val) {
 		getElement('acc_etat').style.display = 'none';
 		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
+		getElement('acc_commentaire').focus();
 	}
 
 }
