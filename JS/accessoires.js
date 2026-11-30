@@ -133,6 +133,7 @@ function display_accessoire(val) {
 		}
 		getElement('acc_reset').style.display = 'inline';
 		display_formulaire(val, searchFormAccessoire);
+		getElement('acc_commentaire').focus();
 	}
 	else {
 		getElement('acc_modif').style.display = 'none';
@@ -147,6 +148,7 @@ function display_accessoire(val) {
 		getElement('acc_etat').style.display = 'none';
 		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
+		getElement('acc_commentaire').focus();
 	}
 
 }
@@ -192,9 +194,12 @@ function display_accessoires(val) {
 				// console.log(val[i]['acc_etat'], indexEtat,tabEtat.length)
 				classEtat = tabClass[indexEtat];
 				repr += "<div class='col-xs-6 col-sm-4 col-md-4' > "
-				repr += "  <div class='fiche link0 " + classEtat + "' ";
 				if (indexEtat != tabEtat.length - 1 && modePage == "gestion") {
+					repr += "  <div class='fiche link0 " + classEtat + "' ";
 					repr += "    onclick='cghtEtat(\"" + tabAction[indexEtat + 1] + "\"," + val[i]['acc_numero'] + ") ' ";
+				}
+				else {
+					repr += "  <div class='fiche " + classEtat + "' ";
 				}
 				repr += "   title='Basculer vers " + tabEtat[indexEtat + 1] + "'>";
 				repr += "     <div class='titreFiche'>" + val[i]['acc_numero'] + "</div>";

@@ -259,12 +259,6 @@ function afficheLigne(val) {
 
 }
 
-function focusNegoTIme(element, id) {
-    setTimeout(() => {
-        focusNegoTime(element, id);
-    }, 1000);
-}
-
 function focusNego(element, id) {
     // console.log("focusNegoTime(" + element + "," + id + ")");
     element.style = "background-color:yellow;width:70%";
@@ -272,7 +266,6 @@ function focusNego(element, id) {
         element.value = "";
     }
     getElement("btNego_" + id).style = 'visibility : visible';
-
 }
 
 function blurNego(element, id, index) {
@@ -297,6 +290,33 @@ function supprimerFiche(id, numero) {
 
 function display_messageConfirmSupp(mess) {
     alertModalConfirm(mess, 'Supp', "Suppression du depot");
+}
+
+
+function gestionNego() {
+    var tabObj = []
+
+    // creation du message de confirmation de la suppression
+    x_get_publiHtml(tabToString(Object.assign({}, tabObj)), 'modal_confirm_nego.html', display_messageConfirmNego);
+    return false;
+}
+
+function searchFicheGestionNego(num) {
+    x_return_oneFicheByCode(num, display_ficheGestionNego);
+}
+
+function display_ficheGestionNego(val) {
+    var valNego=[];
+    for (i in val) {
+        valNego[i+"_nego"]=val[i];        
+    }    
+    // console.log(valNego);
+    display_formulaire(valNego, modalFormPlus); 
+}
+
+
+function display_messageConfirmNego(mess) {
+    alertModalConfirmPlus(mess, 'Nego', "Gestion des négociations");
 }
 
 /** impression de la fiche */
@@ -664,23 +684,38 @@ function modifEtat(tabObj, tabCli) {
 
 function modifNego(idobj, index) {
     var tabObj = {};
-
+    console.log(document.getElementsByName("obj_prix_nego_" + index));
+    var objNego;
     if (document.getElementsByName("obj_prix_nego_" + index).length > 0) {
+        objNego=document.getElementsByName("obj_prix_nego_" + index)[0]
+    }
+    else {
+        objNego=getElement("obj_prix_nego_" + index);
+    }
+    if (objNego) {
         tabObj['obj_prix_nego'] = document.getElementsByName("obj_prix_nego_" + index)[0].value;
         tabObj['obj_id'] = idobj;
     }
+    var objVente;
     if (document.getElementsByName("obj_prix_vente_" + index).length > 0) {
+        objVente=document.getElementsByName("obj_prix_vente_" + index)[0]
+    }
+    else {
+        objVente=getElement("obj_prix_vente_" + index);
+    }
+    
+    if (objVente) {
         tabObj['obj_prix_depot'] = document.getElementsByName("obj_prix_vente_" + index)[0].value;
         tabObj['obj_id'] = idobj;
     }
 
     if (tabObj.obj_id) {
-        var verif = verifierInput(document.getElementsByName("obj_prix_nego_" + index)[0]);
+        var verif = verifierInput(objNego);
         if (verif != true) {
             alertModalWarn(verif);
         }
         else {
-            x_action_updatePrix(tabToString(tabObj), display_fin_nego);
+            // x_action_updatePrix(tabToString(tabObj), display_fin_nego);
         }
     }
 
@@ -719,6 +754,10 @@ function confirmModal(plus) {
     if (plus == "Supp") {
         var tabObj = recup_formulaire(document.modalForm, 'obj');
         x_action_deleteFiche(tabObj['obj_id'], display_fin_delete);
+    }
+    else if (plus == "Nego") {
+        var tabObj = recup_formulaire(document.modalFormPlus, 'obj');
+        modifNego(tabObj['obj_id_nego'], "nego");
     } else {
         var tabAch = recup_formulaire(document.modalForm, 'ach');
         //tabAch['ach_nom'] = document.modalForm.elements.namedItem('ach_nom_' + idRamdom).value;

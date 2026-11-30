@@ -5,24 +5,24 @@
  */
 function alertModalWarnTimeout(message, timeSec) {
     alertModalWarn(message);
-    setTimeout(function() { closeModal() }, timeSec * 1000);
+    setTimeout(function () { closeModal() }, timeSec * 1000);
 }
 /**
  * modal d'un warn avec fermeture par la croix
  * @param {} message 
  */
-function alertModalWarn(message, plus="") {
+function alertModalWarn(message, plus = "") {
 
-    getElement('myModal'+plus).style.display = "block";
+    getElement('myModal' + plus).style.display = "block";
 
-    getElement('id_bh_modal'+plus).className = "BH_MODAL_ERR";
-    getElement('modalTitre'+plus).innerHTML = "Erreur";
-    getElement("modalClose"+plus).innerHTML = "<i class='fa fa-times-circle size-3 close' onclick='closeModal(\""+plus+"\")'></i>";
+    getElement('id_bh_modal' + plus).className = "BH_MODAL_ERR";
+    getElement('modalTitre' + plus).innerHTML = "Erreur";
+    getElement("modalClose" + plus).innerHTML = "<i class='fa fa-times-circle size-3 close' onclick='closeModal(\"" + plus + "\")'></i>";
 
-    getElement("modalText"+plus).innerHTML = message;
+    getElement("modalText" + plus).innerHTML = message;
 
-    $repr = "<input type=button value=Fermer onclick='closeModal(\""+plus+"\")'>";
-    getElement("modalAction"+plus).innerHTML = $repr;
+    $repr = "<input type=button value=Fermer onclick='closeModal(\"" + plus + "\")'>";
+    getElement("modalAction" + plus).innerHTML = $repr;
 }
 
 /**
@@ -32,25 +32,25 @@ function alertModalWarn(message, plus="") {
  */
 function alertModalInfoTimeout(message, timeSec) {
     alertModalInfo(message);
-    setTimeout(function() { closeModal() }, timeSec * 1000);
+    setTimeout(function () { closeModal() }, timeSec * 1000);
 }
 
 /**
  * modal d'une info avec fermeture par la croix
  * @param {*} message 
  */
-function alertModalInfo(message, plus="") {
+function alertModalInfo(message, plus = "") {
 
-    getElement('myModal'+plus).style.display = "block";
+    getElement('myModal' + plus).style.display = "block";
 
-    getElement('id_bh_modal'+plus).className = "BH_MODAL";
-    getElement('modalTitre'+plus).innerHTML = "Information";
-    getElement("modalClose"+plus).innerHTML = "<i class='fa fa-times-circle size-3 link' onclick='closeModal(\""+plus+"\")'></i>";
+    getElement('id_bh_modal' + plus).className = "BH_MODAL";
+    getElement('modalTitre' + plus).innerHTML = "Information";
+    getElement("modalClose" + plus).innerHTML = "<i class='fa fa-times-circle size-3 link' onclick='closeModal(\"" + plus + "\")'></i>";
 
-    getElement("modalText"+plus).innerHTML = message;
+    getElement("modalText" + plus).innerHTML = message;
 
-    $repr = "<input type=button value=Fermer onclick='closeModal(\""+plus+"\")'>";
-    getElement("modalAction"+plus).innerHTML = $repr;
+    $repr = "<input type=button value=Fermer onclick='closeModal(\"" + plus + "\")'>";
+    getElement("modalAction" + plus).innerHTML = $repr;
 }
 
 /**
@@ -92,54 +92,72 @@ function alertModalPass() {
  * @param {} message 
  * @param {*} plus 
  */
-function alertModalConfirm(message, plus = '', titre = "Confirmation") {
-    getElement('id_bh_modal').className = "BH_MODAL";
-    getElement('myModal').style.display = "block";
+function alertModalConfirmPlus(message, plus = '', titre = "Confirmation") {
+    alertModalConfirm(message, plus, titre, "Plus");
+}
+function alertModalConfirm(message, plus = '', titre = "Confirmation", modal = '') {
+    getElement('id_bh_modal' + modal).className = "BH_MODAL";
+    getElement('myModal' + modal).style.display = "block";
 
-    getElement('modalTitre').innerHTML = titre;
+    getElement('modalTitre' + modal).innerHTML = titre;
 
     //console.log(message);
-    getElement("modalText").innerHTML = message;
+    getElement("modalText" + modal).innerHTML = message;
 
     try {
         initModal(plus);
     } catch (error) {
 
     }
+    if (modal == '') {
+        document.modalForm.onsubmit = function () {
+            if (plus == "Fiche" || plus == "Modif" || plus == "Nego") {
+                confirmModal(plus);
+            }
+            else {
+                searchStyle();
+                confirmModal(plus);
+                closeModal();
+            }
+            return false;
+        };
+    }
+    else {
+        document.modalFormPlus.onsubmit = function () {
+            if (plus == "Fiche" || plus == "Modif" || plus == "Nego") {
+                confirmModal(plus);
+            }
+            else {
+                searchStyle();
+                confirmModal(plus);
+                closeModal();
+            }
+            return false;
+        };
+    }
 
-    document.modalForm.onsubmit = function() {
-        if (plus == "Fiche" || plus == "Modif") {
-            confirmModal(plus);
-        }
-        else {
-            searchStyle();
-            confirmModal(plus);
-            closeModal();
-        }
-        return false;
-    };
 
     $repr = "<input type=submit value=Confirmer>";
-    $repr += "&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=Annuler onclick='closeModal()'>";
-    getElement("modalAction").innerHTML = $repr;
+    $repr += "&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=Fermer onclick='closeModal(\"" + modal + "\")'>";
+    getElement("modalAction" + modal).innerHTML = $repr;
 }
 
 function searchStyle() {
     getElement('modalAction').innerHTML = "<img src='Images/spinner_white_tiny.gif' />";
 }
 
-function closeModal(plus='') {
+function closeModal(plus = '') {
     // Get the modal
     // console.log("close Modal"+plus)
-    var modal = getElement('myModal'+plus);
+    var modal = getElement('myModal' + plus);
     modal.style.display = "none";
 }
 
-function submitFormModal() {
-    searchStyle();
-    confirmModalForm();
-    return false;
-}
+// function submitFormModal() {
+//     searchStyle();
+//     confirmModalForm();
+//     return false;
+// }
 
 function display_getFicheVente(val) {
     console.log(val);
