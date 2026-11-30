@@ -31,6 +31,7 @@ $tabInfo = [
 	//'MODIF MODAL' => "modal_confirm_confirme",
 	'VIDE2' => "Les modals de gestion de fiche",
 	'Modal de saisie de la vente' => "modal_confirm_vendre",
+	'Modal de gestion des négos' => "modal_confirm_nego",
 	// 'RESTOCK MODAL' => "modal_confirm_restock",
 	'VIDE3' => "Les Mails",
 	'Entete des mails' => "entete_mail",
