@@ -1,23 +1,33 @@
 <div class="row">
-    <div class="col-sm-3 col-md-3 col-xs-3">
+    <div class="col-sm-1 col-md-1 col-xs-1">
         N°
     </div>
-    <div class="col-sm-9 col-md-9 col-xs-9">
-        <input type="text" id="obj_id_nego"  />
-        <input type="number" id="obj_numero_nego" placeholder="N° fiche" onblur="searchFicheGestionNego(this.value)" />
+    <div class="col-sm-11 col-md-11 col-xs-11">
+        <input type="hidden" name="obj_id_nego"  />
+        <input type="text" id="obj_numero_nego" name="obj_numero_nego" size="6" maxlength="4" title="Saisisez le numéro de fiche"
+				placeholder="N° fiche" id="inputSearch" style='background-color:LIGHTGREEN;font-weight: bold;width:10%'
+				tabindex=1 onblur="searchFicheGestionNego(this.value)" />
+        <small>Touche Tab pour lancer la recherche.</small>
     </div>
 </div>
+<br/>
 <div class="row">
-    <div class="col-sm-3 col-md-3 col-xs-3">
+    <div class="col-sm-1 col-md-1 col-xs-1">
         Prix dépôt
     </div>
-    <div class="col-sm-9 col-md-9 col-xs-9">
-        <input type="number" id="obj_prix_depot_nego" placeholder="Prix dépôt" />
+    <div class="col-sm-11 col-md-11 col-xs-11">
+        <div id="obj_prix_depot_nego">&nbsp;</div>
     </div>
-    <div class="col-sm-3 col-md-3 col-xs-3">
+    <div class="col-sm-1 col-md-1 col-xs-1">
         Prix négo
     </div>
-    <div class="col-sm-9 col-md-9 col-xs-9">
-        <input type="number" id="obj_prix_nego_nego" placeholder="prix Négo" />
+    <div class="col-sm-11 col-md-11 col-xs-11">
+        <input type="number" onfocus="focusNego(this, 'nego')" 
+            min=0 max=10000 step='0.1'
+            id="obj_prix_nego_nego" 
+            style='width:20%; font-size: 1.2em;'
+            name="obj_prix_nego_nego" 
+            placeholder="prix Négo" disabled />
+        <span  style='visibility:hidden' id='btNego_nego' ></span >
     </div>
 </div>

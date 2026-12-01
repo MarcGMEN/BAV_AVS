@@ -25,7 +25,7 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 		</form>
 	</div>
 	<div class="col-sm-6 col-md-6 col-xs-6" style="text-align: right">
-		<button value="Gestion des négociation" onclick="gestionNego()">Gestion des négociation</button>
+		<button value="Gestion des négociation" onclick="gestionNego()">Gestion des négociations</button>
 	</div>
 </div>
 <form name="formSaisieExpress" onsubmit="return submitForm()">

@@ -128,7 +128,7 @@ function display_listVendeurName(val) {
     var list = getElement("listVendeurName");
     list.innerHTML = "";
     for (index in val) {
-        list.appendChild(new Option("🖃"+val[index]['cli_code_postal']+" ✆"+val[index]['cli_telephone'] + " @" + val[index]['cli_emel'], val[index]['cli_nom']));
+        list.appendChild(new Option("🖃" + val[index]['cli_code_postal'] + " ✆" + val[index]['cli_telephone'] + " @" + val[index]['cli_emel'], val[index]['cli_nom']));
     }
 }
 
@@ -259,25 +259,6 @@ function afficheLigne(val) {
 
 }
 
-function focusNego(element, id) {
-    // console.log("focusNegoTime(" + element + "," + id + ")");
-    element.style = "background-color:yellow;width:70%";
-    if (element.value == "0.00") {
-        element.value = "";
-    }
-    getElement("btNego_" + id).style = 'visibility : visible';
-}
-
-function blurNego(element, id, index) {
-    element.style = "background-color:;width:70%";
-    modifNego(id, index);
-
-    getElement("btNego_" + id).innerHTML = "<i class='link fas fa-check'>";
-    setTimeout('getElement("btNego_' + id + '").innerHTML = \'<i class=\"link fas fa-edit\">\'', 500);
-    setTimeout('getElement("btNego_' + id + '").style =\"visibility : hidden\"', 500);
-
-}
-
 function supprimerFiche(id, numero) {
     var tabObj = []
     tabObj['obj_id'] = id;
@@ -292,6 +273,7 @@ function display_messageConfirmSupp(mess) {
     alertModalConfirm(mess, 'Supp', "Suppression du depot");
 }
 
+/** NEGO MODAL */
 
 function gestionNego() {
     var tabObj = []
@@ -302,17 +284,31 @@ function gestionNego() {
 }
 
 function searchFicheGestionNego(num) {
-    x_return_oneFicheByCode(num, display_ficheGestionNego);
+    if (num) {
+        getElement('obj_prix_nego_nego').disabled = true;
+        x_return_oneFicheByCode(num, display_ficheGestionNego);
+    }
 }
+
 
 function display_ficheGestionNego(val) {
     if (val['obj_id']) {
-        var valNego=[];
-        for (i in val) {
-            valNego[i+"_nego"]=val[i];        
-        }    
-        // console.log(valNego);
-        display_formulaire(valNego, modalFormPlus); 
+        var valNego = [];
+
+        if (val['obj_etat'] == 'STOCK' || val['obj_etat'] == 'CONFIRME') {
+            for (i in val) {
+                valNego[i + "_nego"] = val[i];
+            }
+            // console.log(valNego);
+            getElement('obj_prix_nego_nego').disabled = false;
+            getElement('obj_prix_nego_nego').max = parseInt(val['obj_prix_depot']) - 1;
+            display_formulaire(valNego, modalForm);
+            getElement('obj_prix_nego_nego').focus();
+            getElement("btnConfirmModal").disabled=false;
+        }
+        else {
+            alertModalInfoPlus("Prix de négociation non modifiable.");
+        }
     }
     else {
         alertModalInfoPlus("Pas de fiche pour ce numéro.");
@@ -320,8 +316,46 @@ function display_ficheGestionNego(val) {
 }
 
 
+function focusNego(element, id) {
+    // console.log("focusNegoTime(" + element + "," + id + ")");
+    element.style = "background-color:yellow;width:70%";
+    if (element.value == "0.00" || element.value == "0,00") {
+        element.value = "";
+    }
+    getElement("btNego_" + id) ? getElement("btNego_" + id).style = 'visibility : visible' : null
+}
+
+function blurNego(element, id, index) {
+    element.style = "background-color:;width:70%";
+    modifNego(id, index);
+
+    getElement("btNego_" + id).innerHTML = "<i class='link fas fa-check'>";
+    setTimeout('getElement("btNego_' + id + '").innerHTML = \'<i class=\"link fas fa-edit\">\'', 500);
+    setTimeout('getElement("btNego_' + id + '").style =\"visibility : hidden\"', 500);
+
+}
+
+function initModalNego() {
+    if (getElement('obj_numero_nego')) {
+        getElement('obj_numero_nego').value = "";
+        getElement('obj_prix_nego_nego').value = "";
+        getElement('obj_prix_nego_nego').disable = true;
+        getElement('obj_prix_depot_nego').innerHTML = "&nbsp;";
+        getElement('obj_numero_nego').focus();
+
+        getElement("btNego_nego") ? getElement("btNego_nego").innerHTML=""  : null;
+
+        getElement("btnConfirmModal").disabled=true;
+    }
+
+}
+
+/** NEGO MODAL */
+
+
 function display_messageConfirmNego(mess) {
     alertModalConfirm(mess, 'Nego', "Gestion des négociations");
+    getElement("btnConfirmModal").disabled=true;
 }
 
 /** impression de la fiche */
@@ -689,28 +723,28 @@ function modifEtat(tabObj, tabCli) {
 
 function modifNego(idobj, index) {
     var tabObj = {};
-    console.log(document.getElementsByName("obj_prix_nego_" + index));
+    // console.log(document.getElementsByName("obj_prix_nego_" + index));
     var objNego;
     if (document.getElementsByName("obj_prix_nego_" + index).length > 0) {
-        objNego=document.getElementsByName("obj_prix_nego_" + index)[0]
+        objNego = document.getElementsByName("obj_prix_nego_" + index)[0]
     }
     else {
-        objNego=getElement("obj_prix_nego_" + index);
+        objNego = getElement("obj_prix_nego_" + index);
     }
     if (objNego) {
-        tabObj['obj_prix_nego'] = document.getElementsByName("obj_prix_nego_" + index)[0].value;
+        tabObj['obj_prix_nego'] = objNego.value;
         tabObj['obj_id'] = idobj;
     }
     var objVente;
     if (document.getElementsByName("obj_prix_vente_" + index).length > 0) {
-        objVente=document.getElementsByName("obj_prix_vente_" + index)[0]
+        objVente = document.getElementsByName("obj_prix_vente_" + index)[0]
     }
     else {
-        objVente=getElement("obj_prix_vente_" + index);
+        objVente = getElement("obj_prix_vente_" + index);
     }
-    
+
     if (objVente) {
-        tabObj['obj_prix_depot'] = document.getElementsByName("obj_prix_vente_" + index)[0].value;
+        tabObj['obj_prix_depot'] = objVente.value;
         tabObj['obj_id'] = idobj;
     }
 
@@ -720,7 +754,8 @@ function modifNego(idobj, index) {
             alertModalWarnPlus(verif);
         }
         else {
-            // x_action_updatePrix(tabToString(tabObj), display_fin_nego);
+            getElement("btNego_nego") ? getElement("btNego_nego").innerHTML="<i class=' fas fa-check'></i>"  : null;
+            x_action_updatePrix(tabToString(tabObj), display_fin_nego);
         }
     }
 
@@ -737,6 +772,9 @@ function modifNego(idobj, index) {
 }
 function display_fin_nego(val) {
     afficheLigne(val);
+
+    setTimeout('initModalNego()',1000);
+
 }
 
 function display_fiche_vente(val) {
@@ -761,8 +799,10 @@ function confirmModal(plus) {
         x_action_deleteFiche(tabObj['obj_id'], display_fin_delete);
     }
     else if (plus == "Nego") {
-        var tabObj = recup_formulaire(document.modalFormPlus, 'obj');
-        modifNego(tabObj['obj_id_nego'], "nego");
+        var tabObj = recup_formulaire(document.modalForm, 'obj');
+        if (tabObj['obj_id_nego']) {
+            modifNego(tabObj['obj_id_nego'], "nego");
+        }
     } else {
         var tabAch = recup_formulaire(document.modalForm, 'ach');
         //tabAch['ach_nom'] = document.modalForm.elements.namedItem('ach_nom_' + idRamdom).value;

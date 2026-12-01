@@ -137,14 +137,14 @@ function alertModalConfirm(message, plus = '', titre = "Confirmation", modal = '
             else {
                 searchStyle();
                 confirmModal(plus);
-                closeModal();
+                closeModal("Plus");
             }
             return false;
         };
     }
 
 
-    $repr = "<input type=submit value=Confirmer>";
+    $repr = "<input type=submit value=Confirmer id='btnConfirmModal"+ modal+"'>";
     $repr += "&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=Fermer onclick='closeModal(\"" + modal + "\")'>";
     getElement("modalAction" + modal).innerHTML = $repr;
 }
