@@ -2,11 +2,16 @@ var tabEtat = ['Déposé', 'A restituer', 'Restitué'];
 var tabAction = ['Déposer', 'A restituer', 'Restituer'];
 var tabClass = ['CONFIRME', 'STOCK', 'VENDU'];
 
-var etatVue =[];
+var etatVue = [];
 function initPage() {
 	if (ADMIN || GetCookie('CAFFARD_BAV')) {
 		initForm();
 		getElement('numFicAcc') ? getElement('numFicAcc').focus() : null;
+
+		if (modePage == "") {
+			etatVue[1] = tabEtat[1];
+			etatVue[0] = tabEtat[0];
+		}
 		x_return_allAccessoires(display_accessoires);
 
 		reloadPage();
@@ -16,7 +21,7 @@ function initPage() {
 }
 
 function reloadPage() {
-	setTimeout('reloadPage()',10*1000);
+	setTimeout('reloadPage()', 10 * 1000);
 	x_return_allAccessoires(display_accessoires)
 }
 
@@ -43,15 +48,15 @@ function getPrecAction(value) {
 
 
 function filtreSuivi() {
-	etatVue=[];
-	if (getElement('etat0').checked) {
-		etatVue[0]=tabEtat[0];
+	etatVue = [];
+	if (getElement('etat0') && getElement('etat0').checked) {
+		etatVue[0] = tabEtat[0];
 	}
 	if (getElement('etat1').checked) {
-		etatVue[1]=tabEtat[1];
+		etatVue[1] = tabEtat[1];
 	}
 	if (getElement('etat2').checked) {
-		etatVue[2]=tabEtat[2];
+		etatVue[2] = tabEtat[2];
 	}
 	x_return_allAccessoires(display_accessoires);
 }
@@ -80,7 +85,7 @@ function initForm() {
 	getElement('acc_etat_next') ? getElement('acc_etat_next').style.display = 'none' : null;
 	getElement('acc_etat') ? getElement('acc_etat').style.display = 'none' : null;
 	getElement('acc_commentaire') ? getElement('acc_commentaire').disabled = true : null;
-	getElement('acc_modif') ? getElement('acc_modif').style.display = 'none' :null;
+	getElement('acc_modif') ? getElement('acc_modif').style.display = 'none' : null;
 	getElement('acc_reset') ? getElement('acc_reset').style.display = 'none' : null;
 	var val = []
 	val['acc_etat_prec'] = "";
@@ -96,7 +101,7 @@ function initForm() {
 
 function display_accessoire(val) {
 	getElement('acc_commentaire').disabled = false;
-	
+
 	if (val) {
 		var classEtat = '';
 		// console.log(val[i]['acc_etat'], indexEtat,tabEtat.length)
@@ -110,14 +115,14 @@ function display_accessoire(val) {
 		//  if (indexEtat != tabEtat.length - 1) {
 		//  	classEtatN = tabClass[indexEtat+1];
 		//  }
-		
+
 		// val['acc_etat_prec'] = getPrecAction(val['acc_etat']);
 		// getElement('acc_etat_prec').style.display = 'inline';
 		// getElement('acc_etat_prec').className+=" "+classEtatP;
 		// if (val['acc_etat_prec'] == "") {
 		// 	getElement('acc_etat_prec').style.display = 'none';
 		// }
-		
+
 		// val['acc_etat_next'] = getNextAction(val['acc_etat']);
 		// getElement('acc_etat_next').style.display = 'inline';
 		// getElement('acc_etat_next').className+=" "+classEtatN;
@@ -140,7 +145,7 @@ function display_accessoire(val) {
 		getElement('acc_reset').style.display = 'inline';
 		var val = [];
 		val['acc_etat_next'] = "Déposer";
-		getElement('acc_etat_next').className+=" "+tabClass[0];
+		getElement('acc_etat_next').className += " " + tabClass[0];
 		getElement('acc_etat_next').style.display = 'inline';
 		// val['acc_etat_prec'] = "";
 		// getElement('acc_etat_prec').style.display = 'none';
@@ -172,15 +177,15 @@ function updateAcc(num) {
 	dataAccessoire['acc_numero'] = num;
 	console.log(dataAccessoire);
 	x_action_createAccessoire(tabToString(dataAccessoire), display_finCreate);
-	
+
 }
 
 function display_accessoires(val) {
 	console.log(val);
 	var repr = "<div class='row'>";
-	var nbAccVue=0;
-	var nbAcc=0;
-			
+	var nbAccVue = 0;
+	var nbAcc = 0;
+
 	if (val instanceof Object) {
 		for (i in val) {
 			nbAcc++;
@@ -188,7 +193,7 @@ function display_accessoires(val) {
 			indexEtat = tabEtat.indexOf(val[i]['acc_etat']);
 			indexEtatVue = etatVue.indexOf(val[i]['acc_etat']);
 
-			if (etatVue.length == 0 || indexEtatVue != -1 ) {
+			if (etatVue.length == 0 || indexEtatVue != -1) {
 				nbAccVue++;
 				var classEtat = '';
 				// console.log(val[i]['acc_etat'], indexEtat,tabEtat.length)
@@ -228,13 +233,15 @@ function display_accessoires(val) {
 	}
 	repr += "</div>";
 
-	if (nbAccVue == nbAcc) {
-		getElement('nbAcc').innerHTML = nbAccVue;	
+	if (getElement('nbAcc')) {
+		if (nbAccVue == nbAcc) {
+			getElement('nbAcc').innerHTML = nbAccVue;
+		}
+		else {
+			getElement('nbAcc').innerHTML = nbAccVue + "/" + nbAcc;
+		}
 	}
-	else {
-		getElement('nbAcc').innerHTML = nbAccVue+"/"+nbAcc;	
-	}
-	
+
 	getElement('Accessoires').innerHTML = repr;
 }
 

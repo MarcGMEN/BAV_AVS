@@ -469,8 +469,15 @@ div.cptGRAND_V {
 .noDesk {
     display: none;
 }
-
-@media screen and (max-width: 768px) {
+.maskGrandEcran {
+    display: none;
+}
+@media screen and (min-width: 120px) {
+    .maskGrandEcran {
+        display: block;
+    }   
+}
+@media screen and (max-width: 860px) {
     .linkASCII {
         font-size:1.5em   
     }
@@ -853,8 +860,14 @@ span.WARN {
     cursor: pointer;
 }
 
-.maskMobile {
+td.maskMobile {
     display: table-cell;
+}
+.maskMobile {
+    display: block;
+}
+tr.maskMobile {
+    display: table-row;
 }
 
 .onMobile,
@@ -894,7 +907,11 @@ img.logo {
 
 /* responsive si < 768px md*/
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 860px) {
+    .sortable {
+        background-image: none;
+
+    }
     #tabStat.tabStatShow {
         display: none;
     }

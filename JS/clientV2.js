@@ -236,7 +236,7 @@ function display_fiches(val, idElement) {
     for (index in val) {
         if (!isNaN(index)) {
             if (val[index]['obj_numero'] < 5000) {
-                repr += "<div  class='col-md-3 col-sm-3 col-xs-12' >";
+                repr += "<div  class='col-lg-2 col-md-3 col-sm-6 col-xs-12' >";
                 if (CLIENT || modePage == 'createTEST') {
                     repr += "<div class=link0 onclick='modifierFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")'>";
                 }
@@ -291,7 +291,7 @@ function display_fiches(val, idElement) {
 
                 // }
                 repr += "</div>";
-                repr += "<div class='col-sm-12 col-md-12 col-xs-12 tabAction'>";
+                repr += "<div class='col-xl-12 col-md-12 col-sm-12 col-xs-12 tabAction'>";
                 if (val[index]['obj_etat'] == 'CONFIRME' && idElement == "fiches") {
                     if (CLIENT || modePage == 'createTEST') {
                         repr += "<span title='Modifier'  onclick='modifierFiche(" + val[index]['obj_id'] + "," + val[index]['obj_numero'] + ")' class='linkASCII' >&nbsp;✎&nbsp;</span > ";

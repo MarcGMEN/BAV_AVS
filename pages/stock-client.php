@@ -46,9 +46,9 @@ Cliquez sur l'icone google <img src='https://www.we-do-it-better.fr/wp-content/u
 	<div class='col-md-8 col-sm-8 col-xs-8'>
 		<input type=text class="autocomplete" name='search_<?= rand(1, 100) ?>' 
 			size="10" maxlength="100" onkeyup="search(this.value)" 
-			style='width:60%;font-size:1.5em'
+			style='width:90%;font-size:1.5em'
 			id=searchAll
-			placeholder="Recherche avec plusieurs mots possible." />
+			placeholder="Recherche" />
 		<img src='Images/b_drop.png' height="15px" onclick='getElement("searchAll").value="";search()' />
 	</div>
 	<div class='col-md-4 col-sm-4 col-xs-4'>
