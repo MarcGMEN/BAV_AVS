@@ -50,9 +50,14 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 					</legend>
 					<div class="row">
 						
-						<div class="col-sm-6 col-md-6 col-xs-6" style='padding:2'>
-							<span class="tittab col-md-3 col-sm-3 col-xs-12" >Nom/prénom <span title="Obligatoire">*</span></span>
-							<span class="tabInput col-md-9 col-sm-9 col-xs-12">
+						
+						<div class="col-sm-6 col-md-6 col-xs-7" style='padding:3' >
+							<div class="tittab col-md-3 col-sm-12 col-xs-12">@</div>
+							<div class="tabInput col-md-9 col-sm-12 col-xs-12" id='cli_emel'></div>
+						</div>
+						<div class="col-sm-6 col-md-6 col-xs-5" style='padding:3'>
+							<span class="tittab col-md-3 col-sm-12 col-xs-12" >Nom/prénom <span title="Obligatoire">*</span></span>
+							<span class="tabInput col-md-9 col-sm-12 col-xs-12">
 								<? if ($GET_modePage != 'modif') { ?>
 									<span id='cli_nom'></span>
 								<? } else { ?>
@@ -60,12 +65,9 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 								<? } ?>
 							</span>
 						</div>
-						<div class="col-sm-6 col-md-6 col-xs-6" style='padding:3' >
-							<div class="tittab col-md-3 col-sm-3 col-xs-12">@</div>
-							<div class="tabInput col-md-9 col-sm-12 col-xs-12" id='cli_emel'></div>
-						</div>
 						<div class="col-sm-6 col-md-6 col-xs-7" style='padding:2' >
-							<span class="tittab col-md-3 col-sm-3 col-xs-12" style='height:60px;font-size:1.0em'>🖃</span>
+							<span class="tittab col-md-3 col-sm-12 col-xs-12 maskMobile" style='height:60px;font-size:1.0em'>🖃</span>
+							<span class="tittab col-md-3 col-sm-12 col-xs-12 onMobile" style='font-size:1.0em'>🖃</span>
 							<span class="tabInput col-md-9 col-sm-9 col-xs-12">
 								<? if ($GET_modePage != 'modif') { ?>
 									<div id='cli_adresse'></div>
@@ -87,8 +89,8 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 						</div>
 					</div>-->
 						<div class="col-sm-6 col-md-6 col-xs-5" style='padding:2'>
-							<span class="tittab  col-md-3 col-sm-3 col-xs-12" style='font-size:1.0em'>✆</span>
-							<span class="tabInput col-md-9 col-sm-9 col-xs-12">
+							<span class="tittab  col-md-3 col-sm-12 col-xs-12" style='font-size:1.0em'>✆</span>
+							<span class="tabInput col-md-9 col-sm-12 col-xs-12">
 								<? if ($GET_modePage != 'modif') { ?>
 									<div id='cli_telephone'></div>
 									<div id='cli_telephone_bis'></div>

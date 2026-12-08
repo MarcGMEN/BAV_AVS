@@ -105,7 +105,7 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 				<div class="link" id='plusprixMedianvente' style='text-align:center'></div>
 			</td>
 		</tr>
-		<tr class='tabl1'>
+		<tr class='tabl1 maskMobile'>
 			<td class="titrow">Nombre de vélos à
 				<input type=range 
 					oninput="getElement('resultRange').innerHTML=this.value" 
@@ -141,12 +141,12 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 				<span id="count_rangeVentePlus"></span>			
 			</td>
 		</tr>
-		<tr>
+		<tr class='maskMobile'>
 			<td class="titrow">Répartition par prix</td>
 			<td style='text-align: center'><img id="tarifDepot" /></td>
 			<td style='text-align: center' ><img id="tarifVente" /></td>
 		</tr>
-		<tr>
+		<tr class='maskMobile'>
 			<td class="titrow">Répartition par type</td>
 			<td colspan=2 style='text-align: center'><img id="typeVente" /></td>
 		</tr>

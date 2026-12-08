@@ -59,15 +59,16 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 		</div>
 	</div>
 </form>
-<? } ?>
 <div class="tabAction" >
 	<div class="row">
 		<div class="col-sm-6 col-xs-12 ">
 			<span class="maskmobile">Voir les accessoires</span> [<span id="nbAcc"></span>]
 		</div>
+		<? if ($GET_modePage == "gestion") {?>
 		<div class="col-sm-2 col-xs-4 ">
 			Déposé<input type="checkbox" id='etat0' onclick='filtreSuivi()' />
 		</div>
+		<?}?>
 		<div class="col-sm-2 col-xs-4 ">
 			A Restituer <input type="checkbox" id='etat1' onclick='filtreSuivi()' />
 		</div>
@@ -76,4 +77,6 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 		</div>
 	</div>
 </div>
+<? } ?>
+
 <div id="Accessoires"></div>
