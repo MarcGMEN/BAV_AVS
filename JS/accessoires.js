@@ -21,7 +21,8 @@ function initPage() {
 }
 
 function reloadPage() {
-	setTimeout('reloadPage()', 10 * 1000);
+	// reload automatique de la page toutes les 5 secondes pour mise à jour des accessoires
+	setTimeout('reloadPage()', 5 * 1000);
 	x_return_allAccessoires(display_accessoires)
 }
 
