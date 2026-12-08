@@ -1,7 +1,11 @@
 <script>
-
 </script>
-<script src="JS/accessoires.js"></script>
+<?php
+$jsFile = 'JS/accessoires.js';
+// filemtime() renvoie le timestamp de la dernière modification du fichier
+$version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER['DOCUMENT_ROOT'] . $jsFile) : time();
+?>
+<script src="<?=$jsFile?>?v=<?=$version?>"></script>
 
 <h2>Gestion des accessoires.</h2>
  

@@ -11,8 +11,8 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 	var theId = '<?= $_GET['id'] ?>';
 	var maxFiche = "<?= $maxFiche ?>";
 </script>
-<!-- <script src="JS/saisieExpress.js?v=<?= $version ?>" type="text/javascript"></script> -->
-<script src="JS/saisieExpress.js" type="text/javascript"></script>
+<script src="JS/saisieExpress.js?v=<?= $version ?>" type="text/javascript"></script> 
+<!-- <script src="JS/saisieExpress.js" type="text/javascript"></script> -->
 
 <div class="row">
 	<div class="col-sm-6 col-md-6 col-xs-6">
