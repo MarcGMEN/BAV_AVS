@@ -472,7 +472,7 @@ div.cptGRAND_V {
 .maskGrandEcran {
     display: none;
 }
-@media screen and (min-width: 120px) {
+@media screen and (min-width: 1200px) {
     .maskGrandEcran {
         display: block;
     }   
@@ -910,7 +910,6 @@ img.logo {
 @media screen and (max-width: 860px) {
     .sortable {
         background-image: none;
-
     }
     #tabStat.tabStatShow {
         display: none;
@@ -953,6 +952,7 @@ img.logo {
     div.FENETRE_PRINCIPALE {
         margin-top: 48px;
     }
+    td.maskMobile, tr.maskMobile,
     .maskMobile,
     .maskMobileBlock {
         display: none;

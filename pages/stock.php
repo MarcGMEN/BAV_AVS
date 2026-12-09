@@ -3,7 +3,9 @@
 	var sens = "asc";
 	var tabSel = {};
 
-	tabSel[modePage] = '<?= $GET_id; ?>';
+	if (modePage != "") {
+		tabSel[modePage] = '<?= $GET_id != "" ? "\"$GET_id\"" : "" ?>';
+	}
 
 </script>
 <script src="JS/stock.js" ></script>

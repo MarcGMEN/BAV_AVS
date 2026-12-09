@@ -159,24 +159,26 @@ function display_accessoire(val) {
 
 }
 
-function cghtEtat(value, num) {
+function cghtEtat(value, num, viaForm=true) {
 
 	const etat = tabEtat[tabAction.indexOf(value)];
-	if (etat == tabEtat[0]) {
+	if (etat == tabEtat[0] && viaForm) {
 		addAccessoire(num);
-
 	}
 	else {
 		console.log('non bascule sur ', etat)
-		x_action_chgtEtatAccessoire(num, etat, display_finCreate);
+		x_action_chgtEtatAccessoire(num, etat, reloadAccessoires);
 	}
 
 }
 
+function reloadAccessoires(val) {
+	x_return_allAccessoires(display_accessoires);
+}	
+
 function updateAcc(num) {
 	var dataAccessoire = recup_formulaire(searchFormAccessoire, 'acc');
 	dataAccessoire['acc_numero'] = num;
-	console.log(dataAccessoire);
 	x_action_createAccessoire(tabToString(dataAccessoire), display_finCreate);
 
 }
@@ -202,7 +204,7 @@ function display_accessoires(val) {
 				repr += "<div class='col-xs-6 col-sm-4 col-md-4' > "
 				if (indexEtat != tabEtat.length - 1 && modePage == "gestion") {
 					repr += "  <div class='fiche link0 " + classEtat + "' ";
-					repr += "    onclick='cghtEtat(\"" + tabAction[indexEtat + 1] + "\"," + val[i]['acc_numero'] + ") ' ";
+					repr += "    onclick='cghtEtat(\"" + tabAction[indexEtat + 1] + "\"," + val[i]['acc_numero'] + ", false) ' ";
 				}
 				else {
 					repr += "  <div class='fiche " + classEtat + "' ";
@@ -217,7 +219,7 @@ function display_accessoires(val) {
 					var classEtatPrec = tabClass[indexEtat - 1];
 
 					repr += "<div class='tittab link0 " + classEtatPrec + "' ";
-					repr += " onclick='cghtEtat(\"" + tabAction[indexEtat - 1] + "\"," + val[i]['acc_numero'] + ")' >";
+					repr += " onclick='cghtEtat(\"" + tabAction[indexEtat - 1] + "\"," + val[i]['acc_numero'] + ", false)' >";
 					repr += " Retour vers : " + tabEtat[indexEtat - 1] + "</div>";
 				}
 				else if (indexEtat != tabEtat.length - 1 && modePage == "gestion") {
@@ -247,7 +249,7 @@ function display_accessoires(val) {
 }
 
 function deleteAccessoire(num) {
-	x_action_deleteAccessoire(num, display_finCreate);
+	x_action_deleteAccessoire(num, reloadAccessoires);
 }
 
 

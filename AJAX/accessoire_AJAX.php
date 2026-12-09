@@ -47,9 +47,8 @@ function action_createAccessoire($dataAccessoire)
 
         if ($row) {
             if ($row['acc_etat'] != 'Déposé') {
-                $row['acc_etat'] ='Déposé';
-            }
-            else {
+                $row['acc_etat'] = 'Déposé';
+            } else {
                 $row['acc_commentaire'] = $tab['acc_commentaire'];
             }
             $tabObj = tabToObject($row, "acc");
@@ -74,16 +73,18 @@ function action_chgtEtatAccessoire($num, $etat)
 {
 
     $row = getOneAccessoireByNumero($num);
-    $row['acc_etat'] = utf8_encode($etat);
-    // print_r($row);
-    try {
-        $tabObj = tabToObject($row, "acc");
-        $tabObj = updateAccessoire($tabObj);
-        return $tabObj;
+    
+        $row['acc_etat'] = utf8_encode($etat);
+        // print_r($row);
+        try {
+            $tabObj = tabToObject($row, "acc");
+            $tabObj = updateAccessoire($tabObj);
+            return $tabObj;
 
-    } catch (Exception $e) {
-        return "ERREUR " . $e->getMessage();
-    }
+        } catch (Exception $e) {
+            return "ERREUR " . $e->getMessage();
+        }
+    
 }
 
 /**

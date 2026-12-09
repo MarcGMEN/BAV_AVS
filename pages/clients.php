@@ -1,4 +1,9 @@
-<script src="JS/clients.js" type="text/javascript"></script>
+<?php
+$jsFile = 'JS/clients.js';
+// filemtime() renvoie le timestamp de la dernière modification du fichier
+$version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER['DOCUMENT_ROOT'] . $jsFile) : time();
+?>
+<script src="<?=$jsFile?>?v=<?=$version?>"></script>
 
 <br/>
 <h4 class="titreFiche">Recherche des clients  <span id='totalFull'></span></h4>

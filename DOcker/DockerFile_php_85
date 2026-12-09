@@ -12,10 +12,17 @@ RUN apt-get update && apt-get install -y \
 # Installer Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-RUN mkdir -p /var/www/html/bourseAuxVelos
-RUN mkdir -p /var/www/html/bourseAuxVelos/out/PDF 
-RUN mkdir -p /var/www/html/bourseAuxVelos/out/html
-RUN chown -R www-data:www-data /var/www/html/bourseAuxVelos/out 
+# Créer le dossier et le fichier de log PHP avec droits www-data
+RUN mkdir -p /var/log/php /var/www/html/bourseAuxVelos/out/PDF /var/www/html/bourseAuxVelos/out/html \
+    && touch /var/log/php/error.log \
+    && chown -R www-data:www-data /var/log/php /var/www/html/bourseAuxVelos/out
+
+# Activer la journalisation PHP (fichier + stderr pour docker logs)
+RUN { \
+      echo "log_errors = On"; \
+      echo "error_reporting = E_ALL"; \
+      echo "error_log = /var/log/php/error.log"; \
+    } > /usr/local/etc/php/conf.d/custom-errors.ini
 
 # Activer mod_rewrite (utile pour frameworks)
 RUN a2enmod rewrite

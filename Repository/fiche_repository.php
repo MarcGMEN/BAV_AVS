@@ -236,8 +236,11 @@ function getFiches($order, $sens, $tabSel, $client = true)
                 $requete2 .= " and obj_prix_depot >= " . $val . " ";
             } elseif ($key == "obj_fin_prix") {
                 $requete2 .= " and obj_prix_depot < " . $val . " ";
-            } elseif ($key == "obj_etat") {
-                $requete2 .= " and obj_etat IN ( " . $val . " )";
+            } elseif ($key == "obj_etat" ) {
+                if ($val != "'*'") {
+                    $requete2 .= " and obj_etat IN ( " . $val . " )";
+                }
+                $order="obj_numero";
             } elseif ($key && $val != "*") {
                 $requete2 .= " and $key = '" . addslashes($val) . "' ";
             }
@@ -249,7 +252,7 @@ function getFiches($order, $sens, $tabSel, $client = true)
                 $requete2 .= " order by $order $sens";
             }
         }
-        // error_log("[getFiches] $requete2");
+        error_log("[getFiches] $requete2");
 
         $result = $GLOBALS['mysqli']->query($requete2);
         if ($result) {

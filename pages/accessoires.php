@@ -65,14 +65,14 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 			<span class="maskmobile">Voir les accessoires</span> [<span id="nbAcc"></span>]
 		</div>
 		<? if ($GET_modePage == "gestion") {?>
-		<div class="col-sm-2 col-xs-4 ">
+		<div class="col-sm-2 col-xs-4" style="padding:3px">
 			Déposé<input type="checkbox" id='etat0' onclick='filtreSuivi()' />
 		</div>
 		<?}?>
-		<div class="col-sm-2 col-xs-4 ">
+		<div class="col-sm-2 col-xs-4" style="padding:3px">
 			A Restituer <input type="checkbox" id='etat1' onclick='filtreSuivi()' />
 		</div>
-		<div class="col-sm-2 col-xs-4 ">
+		<div class="col-sm-2 col-xs-4" style="padding:3px">
 			Restitué<input type="checkbox" id='etat2' onclick='filtreSuivi()' />
 		</div>
 	</div>
