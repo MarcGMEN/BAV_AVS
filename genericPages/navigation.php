@@ -108,7 +108,7 @@ if ($infAppli['ADMIN']) {
                     'class' => 'maskMobileBlock'
                 ],
                 'pre_depot.php' => [
-                    'libelle' => 'Pré-déposer pour TEST',
+                    'libelle' => 'Pré-dépôt TEST',
                     'mode' => 'createTEST',
                 ],
                 'downloads.php' => [
@@ -127,7 +127,7 @@ if ($infAppli['ADMIN']) {
         //     'libelle' => '🟡🟡',
         // ],
         'pre_depot.php' => [
-            'libelle' => '<span class="PRE-DEPOT" >Pour pré-déposer.</span>',
+            'libelle' => '<span class="PRE-DEPOT" >Pré-dépôt</span>',
             'mode' => 'create',
         ],
         // 'SPACE1' => [
@@ -143,7 +143,7 @@ if ($infAppli['ADMIN']) {
             'libelle' => 'Les vélos'
         ],
         'pre_depot.php' => [
-            'libelle' => '<span class="PRE-DEPOT" >Pour suivre vos ventes.</span>',
+            'libelle' => '<span class="PRE-DEPOT" >Votre compte</span>',
             'mode' => '',
         ],
         'avis.php' => [
