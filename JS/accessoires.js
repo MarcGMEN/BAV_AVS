@@ -72,6 +72,10 @@ function addAccessoire(num) {
 	dataAccessoire['acc_etat'] = tabEtat[0];
 	dataAccessoire['acc_numero'] = num;
 
+	selectedItems.forEach((item, idx) => {
+		dataAccessoire['acc_commentaire'] += (dataAccessoire['acc_commentaire'] ? ", " : "") + item.label;
+	});	
+
 	x_action_createAccessoire(tabToString(dataAccessoire), display_finCreate);
 }
 
@@ -97,6 +101,8 @@ function initForm() {
 	if (document.searchFormAccessoire) {
 		display_formulaire(val, searchFormAccessoire);
 	}
+	selectedItems = [];
+	renderBlocks();	
 	console.log("fin initForm");
 }
 
@@ -138,7 +144,19 @@ function display_accessoire(val) {
 			getElement('acc_commentaire').disabled = false;
 		}
 		getElement('acc_reset').style.display = 'inline';
+		val['acc_commentaire'].split(",")
+			.map((part) => part.trim())
+			.filter(Boolean) // Ignore les entrées vides ("", espaces seuls, virgules en trop)
+			.forEach((label) => {
+				if (!alreadySelected(label)) {
+					const isCustom = !CATALOG.some((c) => normalize(c) === normalize(label));
+					selectedItems.push({ label, isCustom });
+				}
+			});
+		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
+		renderBlocks();
+		renderSuggestions();
 		getElement('acc_commentaire').focus();
 	}
 	else {
@@ -154,6 +172,9 @@ function display_accessoire(val) {
 		getElement('acc_etat').style.display = 'none';
 		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
+		selectedItems=[];
+		renderBlocks();
+		renderSuggestions();	
 		getElement('acc_commentaire').focus();
 	}
 
@@ -179,6 +200,9 @@ function reloadAccessoires(val) {
 function updateAcc(num) {
 	var dataAccessoire = recup_formulaire(searchFormAccessoire, 'acc');
 	dataAccessoire['acc_numero'] = num;
+	selectedItems.forEach((item, idx) => {
+		dataAccessoire['acc_commentaire'] += (dataAccessoire['acc_commentaire'] ? ", " : "") + item.label;
+	});
 	x_action_createAccessoire(tabToString(dataAccessoire), display_finCreate);
 
 }
@@ -252,5 +276,154 @@ function deleteAccessoire(num) {
 	x_action_deleteAccessoire(num, reloadAccessoires);
 }
 
+// autocomplete for accessories input
+
+	const inputBox = document.getElementById("inputBox");
+    const freeInput = document.getElementById("acc_commentaire");
+    const suggestionsList = document.getElementById("suggestionsList");
+    const wrapper = document.getElementById("autocomplete");
+
+    let selectedItems = []; // { label: string, isCustom: boolean }
+    let filteredSuggestions = [];
+    let activeIndex = -1;
+
+    function normalize(str) {
+      return str.trim().toLowerCase();
+    }
+
+    function alreadySelected(label) {
+      const target = normalize(label);
+      return selectedItems.some((item) => normalize(item.label) === target);
+    }
+
+    function addItem(rawLabel) {
+      const label = rawLabel.trim();
+      if (!label) return;
+
+      if (!alreadySelected(label)) {
+        const isCustom = !CATALOG.some((c) => normalize(c) === normalize(label));
+        selectedItems.push({ label, isCustom });
+        renderBlocks();
+      }
+
+      freeInput.value = "";
+      activeIndex = -1;
+      renderSuggestions();
+      freeInput.focus();
+    }
+
+    function removeItem(index) {
+      selectedItems.splice(index, 1);
+      renderBlocks();
+      renderSuggestions();
+      freeInput.focus();
+    }
+
+    function renderBlocks() {
+      // Supprime les anciens blocs tout en conservant freeInput
+      inputBox.querySelectorAll(".tag-block").forEach((el) => el.remove());
+
+      selectedItems.forEach((item, idx) => {
+        const block = document.createElement("span");
+        block.className = `tag-block${item.isCustom ? " custom" : ""}`;
+        block.textContent = item.label;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-remove";
+        btn.setAttribute("aria-label", `Supprimer ${item.label}`);
+        btn.textContent = "×";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeItem(idx);
+        });
+
+        block.appendChild(btn);
+        inputBox.insertBefore(block, freeInput);
+      });
+    }
+
+    function renderSuggestions() {
+      const query = normalize(freeInput.value);
+      filteredSuggestions = CATALOG.filter(
+        (option) => !alreadySelected(option) && normalize(option).includes(query)
+      );
+
+      suggestionsList.innerHTML = "";
+
+      if (filteredSuggestions.length === 0) {
+        suggestionsList.classList.remove("open");
+        activeIndex = -1;
+        return;
+      }
+
+      filteredSuggestions.forEach((option, idx) => {
+        const li = document.createElement("li");
+        li.className = `suggestion-item${idx === activeIndex ? " active" : ""}`;
+        li.setAttribute("role", "option");
+        li.textContent = option;
+
+        const hint = document.createElement("span");
+        hint.className = "badge-hint";
+        hint.textContent = "Suggestion";
+        li.appendChild(hint);
+
+        li.addEventListener("mousedown", (e) => {
+          // mousedown évite la perte de focus avant la sélection
+          e.preventDefault();
+          addItem(option);
+        });
+
+        suggestionsList.appendChild(li);
+      });
+
+      suggestionsList.classList.add("open");
+    }
+
+    inputBox.addEventListener("click", () => freeInput.focus());
+
+    freeInput.addEventListener("input", () => {
+      activeIndex = -1;
+      renderSuggestions();
+    });
+
+    freeInput.addEventListener("focus", renderSuggestions);
+
+    freeInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filteredSuggestions.length > 0) {
+          activeIndex = (activeIndex + 1) % filteredSuggestions.length;
+          renderSuggestions();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filteredSuggestions.length > 0) {
+          activeIndex =
+            (activeIndex - 1 + filteredSuggestions.length) % filteredSuggestions.length;
+          renderSuggestions();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (activeIndex >= 0 && filteredSuggestions[activeIndex]) {
+          addItem(filteredSuggestions[activeIndex]);
+        } else if (freeInput.value.trim()) {
+          // Saisie libre
+          addItem(freeInput.value);
+        }
+      } else if (e.key === "Backspace" && !freeInput.value && selectedItems.length > 0) {
+        removeItem(selectedItems.length - 1);
+      } else if (e.key === "Escape") {
+        suggestionsList.classList.remove("open");
+        activeIndex = -1;
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!wrapper.contains(e.target)) {
+        suggestionsList.classList.remove("open");
+        activeIndex = -1;
+      }
+    });
 
 
