@@ -157,6 +157,7 @@ function display_accessoire(val) {
 		display_formulaire(val, searchFormAccessoire);
 		renderBlocks();
 		renderSuggestions();
+		getElement('numFicAcc').value=val['acc_numero'];
 		getElement('acc_commentaire').focus();
 	}
 	else {
@@ -226,17 +227,18 @@ function display_accessoires(val) {
 				// console.log(val[i]['acc_etat'], indexEtat,tabEtat.length)
 				classEtat = tabClass[indexEtat];
 				repr += "<div class='col-xs-6 col-sm-4 col-md-4' > "
+				repr += "  <div class='fiche " + classEtat + "' > ";
+				repr += "     <div class='titreFiche' onclick='searchAccessoire("+ val[i]['acc_numero'] + ") '>" + val[i]['acc_numero'] + "</div>";
 				if (indexEtat != tabEtat.length - 1 && modePage == "gestion") {
-					repr += "  <div class='fiche link0 " + classEtat + "' ";
-					repr += "    onclick='cghtEtat(\"" + tabAction[indexEtat + 1] + "\"," + val[i]['acc_numero'] + ", false) ' ";
+					repr += "  <div onclick='cghtEtat(\"" + tabAction[indexEtat + 1] + "\"," + val[i]['acc_numero'] + ", false) ' ";
+					repr += "   title='Basculer vers " + tabEtat[indexEtat + 1] + "'>";
 				}
 				else {
-					repr += "  <div class='fiche " + classEtat + "' ";
+					repr += "  <div title='" + tabEtat[indexEtat] + "'>";
 				}
-				repr += "   title='Basculer vers " + tabEtat[indexEtat + 1] + "'>";
-				repr += "     <div class='titreFiche'>" + val[i]['acc_numero'] + "</div>";
 				repr += "     <div>&nbsp;" + val[i]['acc_commentaire'] + "</div>";
 				repr += "     <div class=titrow>Vélo : " + val[i]['obj_marque'] + "</div>";
+				repr += "  </div>";
 				repr += "  </div>";
 				// repr += tabEtat[indexEtat];
 				if (indexEtat > 0 && modePage == "gestion") {

@@ -1,6 +1,6 @@
 <script>
 	const CATALOG = [
-      "Roues", "Garde Boue", "chambre a air", "Pédales", "Autres"
+      "Roues", "Garde Boue", "Chambre à air", "Pédales", "Autres"
     ];
 </script>
 <style>
@@ -205,5 +205,5 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 
 <div id="Accessoires"></div>
 
-<!-- <script src="<?=$jsFile?>?v=<?=$version?>"></script> -->
-<script src="<?=$jsFile?>"></script>
+<script src="<?=$jsFile?>?v=<?=$version?>"></script>
+<!-- <script src="<?=$jsFile?>"></script> -->
