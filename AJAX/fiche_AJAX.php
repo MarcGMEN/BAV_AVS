@@ -7,6 +7,7 @@ include('../vendor/phpqrcode/qrlib.php');
 /**************************************/
 
 $data = array(
+    'mm-yy-1' => date('m/Y', $INFO_APPLI['date_j1']),
     'date1' => date('d', $INFO_APPLI['date_j1']),
     'date2' => date('d', $INFO_APPLI['date_j2']),
     'date3' => date('d', $INFO_APPLI['date_j3']),
@@ -933,18 +934,6 @@ function action_makeLibreFiche($eti, $nameFdp)
 function action_makeA4Fiches($eti0, $eti1,$piece="")
 {
     extract($GLOBALS);
-    // $data = array(
-    //     'date1' => date('d', $INFO_APPLI['date_j1']),
-    //     'date2' => date('d', $INFO_APPLI['date_j2']),
-    //     'date3' => date('d', $INFO_APPLI['date_j3']),
-    //     'mois1' => date('M', $INFO_APPLI['date_j1']),
-    //     'mois2' => date('M', $INFO_APPLI['date_j2']),
-    //     'mois3' => date('M', $INFO_APPLI['date_j3']),
-    //     'annee' => date('Y', $INFO_APPLI['date_j2']),
-    //     'titre' => $INFO_APPLI['titre'],
-    //     'URL' => $CFG_URL,
-    //     'numero_bav' => $INFO_APPLI['numero_bav']
-    // );
 
     if ($eti0 != "") {
         $tabFiche = [];
@@ -1033,7 +1022,10 @@ function action_makeA4Fiches($eti0, $eti1,$piece="")
                     $fiche['cli_date_dep'] = "<b>".$INFO_APPLI['par_date_debut_depot_FR']."</b>";
                 } else {
                     $fiche['cli_piece_dep'] ="__________________________________";
-                    $fiche['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>"; 
+                    // $fiche['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>"; 
+                    // print_r($data);    
+                    $fiche['cli_date_dep'] = "<b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/".$data['mm-yy-1']."</b>";
+                    // print_r($fiche);
                 }
                 // MISE EN FORME DE LA FICHE
                 // MISE EN FORME DE LA FICHE
@@ -1151,8 +1143,8 @@ function action_makeData($id, $test = false)
         // error_log($fiche['obj_prix_depot']);
 
          $client['cli_piece_dep'] ="__________________________________";
-        $client['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>"; 
-
+        // $client['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>"; 
+        $client['cli_date_dep'] = "<b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/".$data['mm-yy-1']."</b>";
         if ($fiche['obj_prix_vente'] > 0 && ($fiche['obj_etat'] == 'VENDU' || $fiche['obj_etat'] == 'PAYE')) {
             $client['cli_com'] = getCommission($fiche);
 
@@ -1197,7 +1189,8 @@ function action_makeData($id, $test = false)
         $client['cli_id_modif'] = "";
         $client['cli_com'] = "1.3";
         $client['cli_piece_dep']="________NNI Vendeur______________";
-        $client['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>11/11/2011</span>";
+        $client['cli_date_dep'] = "<b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/".$data['mm-yy-1']."</b>";
+        // $client['cli_date_dep'] = "<span style='border-bottom:1px solid blue; color:#3498db'>11/11/2011</span>";
 
         $ach['ach_nom'] = "TEST acheteur";
         $ach['ach_id_modif'] = "be49226b2150c567adf4f090c21be17f";
@@ -1265,7 +1258,8 @@ function action_makeData($id, $test = false)
         $client['cli_taux_com'] = $par['par_taux_1'];
         $client['cli_id_modif'] = "";
         $client['cli_piece_dep']="__________________________________";
-        $client['cli_date_dep'] = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+        $client['cli_date_dep'] = "<b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/".$data['mm-yy-1']."</b>";
+        // $client['cli_date_dep'] = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
 
         $fiche['obj_numero'] = "_______";
         $fiche['obj_type'] = "<span style='font-size:11px'><i>VTT&nbsp;&nbsp;Route&nbsp;&nbsp;VTC&nbsp;&nbsp;Ville&nbsp;&nbsp;VAE&nbsp;&nbsp;Enfant&nbsp;&nbsp;Autre</i></span>";
