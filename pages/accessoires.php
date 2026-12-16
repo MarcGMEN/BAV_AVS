@@ -1,6 +1,23 @@
 <script>
 	const CATALOG = [
-		"Roues", "Garde Boue", "Chambre à air", "Pédales", "Autres"
+		"Roue", 
+		"Garde Boue", 
+		"Pneu",
+		"Chambre à air", 
+		"Batterie",
+		"Clé VAE",
+		"Eclairage",
+		"Pompe",
+		"Panier",
+		"Saccoche",
+		"Selle",
+		"Guidon",
+		"Chaussure",
+		"Siege enfant",
+		"Casque",
+		"Pédales", 
+		"Cassette et/ou chaîne",
+		"Autres"
 	];
 </script>
 <style>
@@ -31,12 +48,11 @@
 	.tag-block {
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
-		padding: 4px 10px;
-		border-radius: 6px;
+		gap: 3px;
+		padding: 2px 5px;
+		border-radius: 4px;
 		background: #eff6ff;
 		color: #1e40af;
-		font-size: 14px;
 		font-weight: 500;
 	}
 
@@ -77,13 +93,13 @@
 		right: 0;
 		z-index: 20;
 		margin: 0;
-		padding: 4px 0;
+		padding: 2px 0;
 		list-style: none;
 		border: 1px solid #cbd5e1;
 		border-radius: 8px;
 		background: #fff;
 		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-		max-height: 220px;
+		max-height: 150px;
 		overflow-y: auto;
 		display: none;
 	}
@@ -93,8 +109,7 @@
 	}
 
 	.suggestion-item {
-		padding: 8px 12px;
-		font-size: 14px;
+		padding: 4px 6px;
 		cursor: pointer;
 		display: flex;
 		justify-content: space-between;
@@ -122,7 +137,7 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 <? if ($GET_modePage == "gestion") { ?>
 	<form action="#" name="searchFormAccessoire" onSubmit="return false;">
 		<div class="row">
-			<div class="col-sm-2 col-xs-12 ">
+			<div class="col-sm-2 col-xs-5 ">
 				<input type="hidden" name="acc_etat" id="acc_etat" />
 				<input type="text" name="numeroFiche" size="6" maxlength="4" title="Saisisez le numéro de fiche"
 					placeholder="N° fiche" id="numFicAcc" style='background-color:LIGHTGREEN;font-weight:bold' tabindex=1
@@ -131,6 +146,15 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 				<!-- <i id="loupe" class="fas fa-search link " 
 				onclick="searchAccessoire(document.searchFormFiche.numeroFiche.value)"></i> -->
 			</div>
+			<div class="col-sm-5 col-xs-7 onMobileBlock">
+				&nbsp;<button id="acc_etat_nextM" tabindex=4 class="SSMENU link" style="display:none"
+					onclick="cghtEtat(this.innerHTML,this.form.numFicAcc.value)"></button>
+				&nbsp;<button id="acc_modifM" tabindex=6 class="SSMENU link" style="display:none"
+					onclick="updateAcc(this.form.numFicAcc.value)">Modifier</button>
+				&nbsp;<button id="acc_resetM" tabindex=7 class="SSMENU link" style="display:none"
+					onclick="initForm()">Annuler</button>
+			</div>
+
 			<div class="col-sm-5 col-xs-12">
 				<div class="autocomplete-wrapper" id="autocomplete">
 					<div class="input-box" id="inputBox">
@@ -149,18 +173,13 @@ $version = file_exists($_SERVER['DOCUMENT_ROOT'] . $jsFile) ? filemtime($_SERVER
 				placeholder="Votre Commentaire" 
 				tabindex=2 ></input> -->
 			</div>
-			<div class="col-sm-5 col-xs-12">
-				<!-- <button id="acc_etat_prec" 
-				tabindex=3 
-				class="navigation link" 
-				style="display:none"
-				onclick="cghtEtat(this.innerHTML,this.form.numFicAcc.value)"></button>-->
+			<div class="col-sm-5 col-xs-7 maskMobile">
 				&nbsp;<button id="acc_etat_next" tabindex=4 class="SSMENU link" style="display:none"
 					onclick="cghtEtat(this.innerHTML,this.form.numFicAcc.value)"></button>
 				&nbsp;<button id="acc_modif" tabindex=6 class="SSMENU link" style="display:none"
 					onclick="updateAcc(this.form.numFicAcc.value)">Modifier</button>
 				&nbsp;<button id="acc_reset" tabindex=7 class="SSMENU link" style="display:none"
-					onclick="initForm()">Reset</button>
+					onclick="initForm()">Annuler</button>
 			</div>
 		</div>
 	</form>

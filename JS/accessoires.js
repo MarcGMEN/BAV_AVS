@@ -88,14 +88,19 @@ function display_finCreate(val) {
 function initForm() {
 	// getElement('acc_etat_prec').style.display = 'none';
 	getElement('acc_etat_next') ? getElement('acc_etat_next').style.display = 'none' : null;
+	getElement('acc_etat_nextM') ? getElement('acc_etat_nextM').style.display = 'none' : null;
 	getElement('acc_etat') ? getElement('acc_etat').style.display = 'none' : null;
+	getElement('acc_etatM') ? getElement('acc_etatM').style.display = 'none' : null;
 	getElement('acc_commentaire') ? getElement('acc_commentaire').disabled = true : null;
 	getElement('acc_modif') ? getElement('acc_modif').style.display = 'none' : null;
+	getElement('acc_modifM') ? getElement('acc_modifM').style.display = 'none' : null;
 	getElement('acc_reset') ? getElement('acc_reset').style.display = 'none' : null;
+	getElement('acc_resetM') ? getElement('acc_resetM').style.display = 'none' : null;
 	var val = []
-	val['acc_etat_prec'] = "";
 	val['acc_etat_next'] = "";
 	val['acc_etat'] = "";
+	val['acc_etat_nextM'] = "";
+	val['acc_etatM'] = "";
 	val['acc_commentaire'] = "";
 	val['numFicAcc'] = "";
 	if (document.searchFormAccessoire) {
@@ -136,14 +141,19 @@ function display_accessoire(val) {
 		// if (val['acc_etat_next'] == "") {
 		// 	getElement('acc_etat_next').style.display = 'none';
 		// }
-		getElement('acc_etat_next').style.display = 'none';
-		getElement('acc_modif').style.display = 'none';
+		getElement('acc_etat_next') ? getElement('acc_etat_next').style.display = 'none' : null;
+		getElement('acc_etat_nextM') ? getElement('acc_etat_nextM').style.display = 'none' : null;
+		getElement('acc_modifM') ? getElement('acc_modifM').style.display = 'none' : null;
+		getElement('acc_modif') ? getElement('acc_modif').style.display = 'none' : null;
 		getElement('acc_commentaire').disabled = true;
 		if (val['acc_etat'] == tabEtat[0]) {
-			getElement('acc_modif').style.display = 'inline';
+			getElement('acc_modifM') ? getElement('acc_modifM').style.display = 'inline' : null;
+			getElement('acc_modif') ? getElement('acc_modif').style.display = 'inline' : null;
 			getElement('acc_commentaire').disabled = false;
 		}
-		getElement('acc_reset').style.display = 'inline';
+		getElement('acc_resetM') ? getElement('acc_resetM').style.display = 'inline' : null;
+		getElement('acc_reset') ? getElement('acc_reset').style.display = 'inline' : null;
+
 		val['acc_commentaire'].split(",")
 			.map((part) => part.trim())
 			.filter(Boolean) // Ignore les entrées vides ("", espaces seuls, virgules en trop)
@@ -156,7 +166,9 @@ function display_accessoire(val) {
 		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
 		renderBlocks();
-		renderSuggestions();
+		if (!getElement('acc_commentaire').disabled ) {
+			renderSuggestions();
+		}
 		getElement('numFicAcc').value=val['acc_numero'];
 		getElement('acc_commentaire').focus();
 	}
@@ -165,12 +177,18 @@ function display_accessoire(val) {
 		getElement('acc_reset').style.display = 'inline';
 		var val = [];
 		val['acc_etat_next'] = "Déposer";
-		getElement('acc_etat_next').className += " " + tabClass[0];
-		getElement('acc_etat_next').style.display = 'inline';
+		val['acc_etat_nextM'] = "Déposer";
+
+		getElement('acc_etat_next') ? getElement('acc_etat_next').style.display = 'inline' : null;
+		getElement('acc_etat_nextM') ? getElement('acc_etat_nextM').style.display = 'inline' : null;
+		getElement('acc_etat_next') ? getElement('acc_etat_next').className += " " + tabClass[0] : null;
+		getElement('acc_etat_nextM') ? getElement('acc_etat_nextM').className += " " + tabClass[0] : null;
 		// val['acc_etat_prec'] = "";
 		// getElement('acc_etat_prec').style.display = 'none';
 		val['acc_etat'] = "";
-		getElement('acc_etat').style.display = 'none';
+		val['acc_etatM'] = "";
+		getElement('acc_etat') ? getElement('acc_etat').style.display = 'none' : null;
+		getElement('acc_etatM') ? getElement('acc_etatM').style.display = 'none' : null;
 		val['acc_commentaire'] = "";
 		display_formulaire(val, searchFormAccessoire);
 		selectedItems=[];
@@ -330,6 +348,7 @@ function deleteAccessoire(num) {
         block.className = `tag-block${item.isCustom ? " custom" : ""}`;
         block.textContent = item.label;
 
+		if (!getElement('acc_commentaire').disabled ) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "tag-remove";
@@ -341,6 +360,7 @@ function deleteAccessoire(num) {
         });
 
         block.appendChild(btn);
+		}
         inputBox.insertBefore(block, freeInput);
       });
     }

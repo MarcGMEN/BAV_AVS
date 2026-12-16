@@ -73,8 +73,8 @@ CREATE TABLE `bav_accessoire` (
   `acc_numero` int NOT NULL,
   `acc_numero_bav` int NOT NULL,
   `acc_commentaire` text NOT NULL,
-  `acc_etat` enum('Déposé','A restituer','Restituer') NOT NULL DEFAULT 'Déposé'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `acc_etat` enum('Déposé','A restituer','Restitué') NOT NULL DEFAULT 'Déposé'
+);
 
 --
 -- Index pour les tables déchargées
